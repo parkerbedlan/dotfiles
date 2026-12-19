@@ -55,6 +55,11 @@
       "xfwm4/custom/<Primary><Super>F" = "maximize_window_key";
       "xfwm4/custom/<Primary><Super>Left" = "tile_left_key";
       "xfwm4/custom/<Primary><Super>Right" = "tile_right_key";
+      # xfwm4 only honors ONE shortcut per action (the others are silently ignored),
+      # so remove the stock numpad ones that were competing with the two above.
+      # null = xfconf-query -r
+      "xfwm4/custom/<Super>KP_Left" = null;
+      "xfwm4/custom/<Super>KP_Right" = null;
     };
     xfwm4 = {
       "general/workspace_count" = 10;

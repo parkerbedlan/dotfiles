@@ -113,6 +113,7 @@ in
     # espanso
     t3code
     sox
+    agent-browser
   ]
   # ++ (with pkgs-stable; [
   # https://github.com/NixOS/nixpkgs/issues/391032

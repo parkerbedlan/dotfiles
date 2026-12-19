@@ -20,6 +20,7 @@
     ./ghostty.nix
     ./starship.nix
     ./spotify.nix
+    ./t3code.nix
   ];
 
   options = {
