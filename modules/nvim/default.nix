@@ -40,6 +40,15 @@ let
       # Once we add this overlay to our nixpkgs, we are able to
       # use `pkgs.neovimPlugins`, which is a set of our plugins.
       (utils.standardPluginOverlay inputs)
+      # neovim 0.13.0 renamed nvim.desktop to org.neovim.nvim.desktop,
+      # but nixCats still looks for nvim.desktop. Add a symlink as a workaround.
+      (final: prev: {
+        neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            ln -sf $out/share/applications/org.neovim.nvim.desktop $out/share/applications/nvim.desktop
+          '';
+        });
+      })
       # add any flake overlays here.
 
       # when other people mess up their overlays by wrapping them with system,

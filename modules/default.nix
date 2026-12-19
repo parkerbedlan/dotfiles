@@ -47,4 +47,11 @@
   };
 
   system.stateVersion = "24.11"; # do not change
+
+  # ffmpeg-6.0 (used by alvr) is incompatible with svt-av1 >= 4.x
+  nixpkgs.overlays = [
+    (_final: prev: {
+      ffmpeg_6 = prev.ffmpeg_6.override { withSvtav1 = false; };
+    })
+  ];
 }
