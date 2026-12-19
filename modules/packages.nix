@@ -109,7 +109,6 @@ in
     proton-authenticator
     simple-http-server
     python3
-    vscode
     # espanso
     t3code
     sox
