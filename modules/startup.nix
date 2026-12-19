@@ -12,6 +12,9 @@
 
     (sleep 2 && ((sleep 5 && wmctrl -r "LibreWolf" -t 0) & (sleep 2 && wmctrl -r "ghostty" -t 1) & (librewolf & wmctrl -s 3 && ghostty -e bash -c 'just home; exec bash'))) &
 
+    # t3code on workspace 7 (Dev Tools); wmctrl -t is 0-indexed. Matches window title "T3 Code..."
+    (t3code-desktop & sleep 10 && wmctrl -r "T3 Code" -t 6) &
+
     xfconf-query -c xfce4-desktop -p /backdrop/single-workspace-number -t int -s 0 -n
     xfconf-query -c xfce4-desktop -p /backdrop/single-workspace-mode -t bool -s true -n
     #1e1e2e background

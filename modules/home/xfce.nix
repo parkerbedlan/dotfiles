@@ -53,6 +53,8 @@
       # "xfwm4/custom/<Primary>F4" = "close_window_key";
       "xfwm4/custom/<Primary><Super>Q" = "close_window_key";
       "xfwm4/custom/<Primary><Super>F" = "maximize_window_key";
+      "xfwm4/custom/<Primary><Super>Left" = "tile_left_key";
+      "xfwm4/custom/<Primary><Super>Right" = "tile_right_key";
     };
     xfwm4 = {
       "general/workspace_count" = 10;

@@ -4,7 +4,8 @@
     enable = true;
     settings = {
       alias = {
-        acp = "!f() { git add -A && git commit -m \"$1\" && git push; }; f";
+        # modules/foo.nix is a scratch file that must never be committed; unstage it if present (git runs ! aliases from the repo root)
+        acp = "!f() { git add -A && { [ ! -e modules/foo.nix ] || git reset -q -- modules/foo.nix; } && git commit -m \"$1\" && git push; }; f";
         prune-gone = "!git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -d";
         cane = "commit --amend --no-edit";
         pfwl = "push --force-with-lease";
