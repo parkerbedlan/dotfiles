@@ -95,11 +95,8 @@ in
     tesseract
     nodejs
     claude-code
-    code-cursor
     # opencode
     crush
-    # `cursor-agent`
-    cursor-cli
     # internet speed test
     speedtest-cli
     # window switcher

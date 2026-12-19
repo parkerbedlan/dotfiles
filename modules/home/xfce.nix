@@ -46,8 +46,12 @@
       "xfwm4/custom/<Shift><Super>Down" = "move_window_to_monitor_down_key";
       "xfwm4/custom/<Shift><Super>Right" = "move_window_to_monitor_right_key";
       "xfwm4/custom/<Shift><Super>Up" = "move_window_to_monitor_up_key";
-      "xfwm4/custom/<Primary>Up" = "cycle_windows_key";
+      # xfwm4 honors only ONE shortcut per action, so the others for
+      # cycle_windows_key must be removed (null = xfconf-query -r) or they can win.
+      # <Alt>Tab is useless anyway since keyd maps left alt to ctrl.
       "xfwm4/custom/<Super>Tab" = "cycle_windows_key";
+      "xfwm4/custom/<Primary>Up" = null;
+      "xfwm4/custom/<Alt>Tab" = null;
       # "commands/custom/<Super>L" = "xfce4-screensaver-command --lock";
       "commands/custom/<Super>Q" = "xfce4-screensaver-command --lock";
       # "xfwm4/custom/<Primary>F4" = "close_window_key";
