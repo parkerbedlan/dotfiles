@@ -57,7 +57,7 @@
             send-keys 'nix run github:ryoppippi/nix-claude-code -- --dangerously-skip-permissions' Enter \; \
             select-window -t nixos:1
           tmux has-session -t notes 2>/dev/null || tmux new-session -d -s notes -n notes -c ~/repos/obsidian-personal \; \
-            send-keys 'gp' Enter 'q obsidian & (sleep 2 && wmctrl -r "Obsidian" -t 3)' Enter
+            send-keys 'gp' Enter 'q obsidian & (for i in $(seq 60); do wmctrl -l | grep -q Obsidian && break; sleep 0.5; done; sleep 1; wmctrl -r Obsidian -t 3)' Enter
           tmux has-session -t vpn 2>/dev/null || tmux new-session -d -s vpn -n vpn \; \
             send-keys 'vpn_uk_2'
           tmux attach-session -t nixos

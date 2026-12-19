@@ -1,6 +1,8 @@
 { ... }:
 {
   stylix.enable = true;
+  stylix.enableReleaseChecks = false;
+  stylix.targets.river.enable = false;
   stylix.targets.librewolf.profileNames = [ "pk" ];
 
   gtk.gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
