@@ -49,14 +49,18 @@
 
       "justfile".text = ''
         home:
-          tmux new-session -d -s home -n notes \; \
-            send-keys 'cd ~/repos/obsidian-personal' Enter 'gp' Enter 'q obsidian & (sleep 2 && wmctrl -r "Obsidian" -t 3)' Enter \; \
-            new-window -n nixos \; \
-            send-keys 'cd nixos' Enter 'gp' Enter 'v' Enter \; \
-            new-window -n nixos \; \
-            send-keys 'cd nixos' Enter \; \
-            select-window -t home:1 \; \
-            attach-session -t home
+          tmux has-session -t nixos 2>/dev/null || tmux new-session -d -s nixos -n vim -c ~/nixos \; \
+            send-keys 'gp' Enter 'v' Enter \; \
+            new-window -n git -c ~/nixos \; \
+            new-window -n switch -c ~/nixos \; \
+            new-window -n ai -c ~/nixos \; \
+            send-keys 'nix run github:ryoppippi/nix-claude-code -- --dangerously-skip-permissions' Enter \; \
+            select-window -t nixos:1
+          tmux has-session -t notes 2>/dev/null || tmux new-session -d -s notes -n notes -c ~/repos/obsidian-personal \; \
+            send-keys 'gp' Enter 'q obsidian & (sleep 2 && wmctrl -r "Obsidian" -t 3)' Enter
+          tmux has-session -t vpn 2>/dev/null || tmux new-session -d -s vpn -n vpn \; \
+            send-keys 'vpn_uk_2'
+          tmux attach-session -t nixos
       '';
 
       ".ssh/config".source = ./.ssh-config;
