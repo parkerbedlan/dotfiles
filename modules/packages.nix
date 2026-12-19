@@ -111,6 +111,8 @@ in
     python3
     vscode
     # espanso
+    t3code
+    sox
   ]
   # ++ (with pkgs-stable; [
   # https://github.com/NixOS/nixpkgs/issues/391032
